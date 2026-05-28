@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Lineup Optimizer v2.6</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #0a0a0c;
+            color: #00ff66;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow: hidden;
+        }
+        .matrix-box {
+            background: rgba(0, 20, 0, 0.6);
+            border: 2px solid #00ff66;
+            border-radius: 12px;
+            padding: 30px 20px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.2);
+            text-align: center;
+        }
+        h1 { font-size: 1.5rem; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px; }
+        .status-panel {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px dashed #00ff66;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 6px;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        .status-line { margin-bottom: 8px; }
+        .warning { color: #ff3333; font-weight: bold; animation: blink 1s infinite; }
+        .btn-optimize {
+            background: #00ff66; color: #000; border: none; padding: 15px 30px;
+            font-size: 1rem; font-weight: bold; font-family: 'Courier New', Courier, monospace;
+            border-radius: 6px; cursor: pointer; width: 100%; text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(0, 255, 102, 0.4); transition: all 0.3s ease;
+        }
+        .btn-optimize:hover { background: #00cc52; box-shadow: 0 6px 25px rgba(0, 255, 102, 0.6); transform: scale(1.02); }
+        .loader-container { display: none; margin-top: 20px; }
+        .progress-bar { width: 100%; height: 20px; border: 1px solid #00ff66; border-radius: 4px; overflow: hidden; }
+        .progress-fill { width: 0%; height: 100%; background: #00ff66; transition: width 0.1s linear; }
+        .loader-text { margin-top: 10px; font-size: 0.85rem; font-style: italic; }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="matrix-box">
+        <h1>ROSTER_SYSTEM_v2.6</h1>
+        
+        <div class="status-panel">
+            <div class="status-line">> SCANNING CURRENT LINEUP...</div>
+            <div class="status-line">> CURRENT STATUS: <span class="warning">INCOMPLETE_ENERGY</span></div>
+            <div class="status-line">> WIN RATE PROBABILITY: 89%</div>
+            <div class="status-line">> COLOR LEVEL: <span style="color: #888;">GRAYSCALE_WORLD</span></div>
+            <div class="status-line" style="margin-top: 15px; color: #eccc68;">[SYSTEM NOTE]: Kailangan i-inject ang nag-iisang key to victory para sumaya ang system at tumaas ang win rate natin.</div>
+        </div>
+
+        <button class="btn-optimize" id="optBtn" onclick="startOptimization()">Inject Key To Victory</button>
+
+        <div class="loader-container" id="loader">
+            <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+            <div class="loader-text" id="loaderTxt">> Initializing override...</div>
+        </div>
+    </div>
+
+    <script>
+        function startOptimization() {
+            document.getElementById('optBtn').style.display = 'none';
+            document.getElementById('loader').style.display = 'block';
+            let width = 0;
+            const fill = document.getElementById('fill');
+            const loaderTxt = document.getElementById('loaderTxt');
+            const messages = [
+                "> Overriding system diagnostics...",
+                "> Hanap ng slot sa lineup...",
+                "> Pagpapalayas sa malas sa team...",
+                "> Injecting solid mechanics...",
+                "> Adding vibrant colors to the world...",
+                "> Optimization complete! Loading official proposal..."
+            ];
+            let msgIndex = 0;
+            const msgInterval = setInterval(() => { if (msgIndex < messages.length) { loaderTxt.innerText = messages[msgIndex]; msgIndex++; } }, 700);
+
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    clearInterval(msgInterval);
+                    // DITO SYA MA-DIDIRECT SA 1ST SITE MO NA LIVE NA NGAYON
+                    window.location.href = "https://yazuetr.github.io/yanni/"; 
+                } else {
+                    width += 2;
+                    fill.style.width = width + '%';
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>
